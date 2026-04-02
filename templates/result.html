@@ -1,0 +1,83 @@
+<!-- templates/result.html - Page des résultats -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Résultat - Prédiction Churn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Résultat de l'analyse</h1>
+            <p>Analyse prédictive du comportement client</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2>🔍 Diagnostic client</h2>
+            </div>
+            <div class="card-body">
+                <!-- Données client -->
+                <div class="alert alert-info">
+                    <strong>📋 Données analysées :</strong><br>
+                    • Ancienneté : {{ data.tenure }} mois<br>
+                    • Facture mensuelle : {{ "%.2f"|format(data.MonthlyCharges) }} €<br>
+                    • Facture totale : {{ "%.2f"|format(data.TotalCharges) }} €<br>
+                    • Ratio charges/ancienneté : {{ "%.2f"|format(data.Ratio_Charges_Anciennete) }}
+                </div>
+
+                <!-- Résultat de la prédiction -->
+                {% if prediction == 1 %}
+                <div class="alert alert-danger result-card">
+                    <h2>⚠️ CLIENT À RISQUE ÉLEVÉ</h2>
+                    <div class="probability high">
+                        {{ "%.1f"|format(probability * 100) }}% de risque
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ probability * 100 }}%;">
+                            {{ "%.1f"|format(probability * 100) }}%
+                        </div>
+                    </div>
+                    <p><strong>🎯 Recommandation :</strong> Contacter immédiatement le client avec une offre de fidélisation.</p>
+                    <p>💡 Actions suggérées : Remise, upgrade d'offre, appel personnalisé</p>
+                </div>
+                {% else %}
+                <div class="alert alert-success result-card">
+                    <h2>✅ CLIENT FIDÉLISÉ</h2>
+                    <div class="probability low">
+                        {{ "%.1f"|format(probability * 100) }}% de risque
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ probability * 100 }}%;">
+                            {{ "%.1f"|format(probability * 100) }}%
+                        </div>
+                    </div>
+                    <p><strong>🎯 Recommandation :</strong> Client satisfait, continuer le suivi normal.</p>
+                    <p>💡 Actions suggérées : Programme de parrainage, enquête de satisfaction</p>
+                </div>
+                {% endif %}
+
+                <!-- Métriques du modèle -->
+                <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                    <h3>📈 Confiance du modèle</h3>
+                    <p>🔬 Modèle utilisé : XGBoost (entraîné sur 5600 clients)</p>
+                    <p>🎯 Précision globale : 84%</p>
+                    <p>📊 AUC-ROC : 0.91 (excellent)</p>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <a href="/" class="btn btn-secondary">🔄 Nouvelle prédiction</a>
+                    <a href="/export?{{ request.query_string.decode() }}" class="btn btn-secondary" style="background: #28a745;">📎 Exporter le rapport</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🔬 Prédiction basée sur l'analyse comportementale • Mise à jour en temps réel</p>
+        </div>
+    </div>
+</body>
+</html>
