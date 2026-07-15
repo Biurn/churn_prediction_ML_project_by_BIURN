@@ -1,3 +1,4 @@
+# app.py - Application Flask complète avec gestion des colonnes catégorielles
 # app.py - Application Flask complète
 from flask import Flask, request, render_template, jsonify, send_file
 import joblib
@@ -14,7 +15,7 @@ app.config['SECRET_KEY'] = 'votre-cle-secrete-ici'
 # Chargement des modèles
 print("📦 Chargement des modèles...")
 
-# Chemin vers les modèles (ajuste selon ta structure)
+# Chemin vers les modèles
 MODEL_PATH = 'models/'
 model = joblib.load(os.path.join(MODEL_PATH, 'churn_model.pkl'))
 scaler = joblib.load(os.path.join(MODEL_PATH, 'scaler.pkl'))
@@ -61,6 +62,8 @@ def predict():
     except Exception as e:
         error_msg = f"Erreur lors de la prédiction: {str(e)}"
         print(error_msg)
+        import traceback
+        traceback.print_exc()
         return render_template('index.html', error=error_msg)
 
 # Route API (pour les développeurs)
@@ -160,7 +163,8 @@ def health():
 
 # Lancement de l'application
 if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
     print("🚀 Lancement de l'application...")
-    print(f"📍 Accède à l'application sur: http://127.0.0.1:5000")
-    print(f"📡 API disponible sur: http://127.0.0.1:5000/api/predict")
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    print(f"📍 Accède à l'application sur: http://127.0.0.1:{port}")
+    print(f"📡 API disponible sur: http://127.0.0.1:{port}/api/predict")
+    app.run(debug=True, host='0.0.0.0', port=port)

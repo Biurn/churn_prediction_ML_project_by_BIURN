@@ -62,15 +62,15 @@
                 <!-- Métriques du modèle -->
                 <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
                     <h3>📈 Confiance du modèle</h3>
-                    <p>🔬 Modèle utilisé : XGBoost (entraîné sur 5600 clients)</p>
-                    <p>🎯 Précision globale : 84%</p>
-                    <p>📊 AUC-ROC : 0.91 (excellent)</p>
+                    <p>🔬 Modèle utilisé : XGBoost</p>
+                    <p>📊 Features utilisées : Ancienneté, Facture mensuelle, Facture totale, Ratio charges/ancienneté</p>
                 </div>
 
                 <!-- Boutons d'action -->
-                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
                     <a href="/" class="btn btn-secondary">🔄 Nouvelle prédiction</a>
-                    <a href="/export?{{ request.query_string.decode() }}" class="btn btn-secondary" style="background: #28a745;">📎 Exporter le rapport</a>
+                    <a href="/export?tenure={{ data.tenure }}&MonthlyCharges={{ data.MonthlyCharges }}&TotalCharges={{ data.TotalCharges }}&Ratio_Charges_Anciennete={{ data.Ratio_Charges_Anciennete }}" 
+                       class="btn btn-secondary" style="background: #28a745;">📎 Exporter le rapport</a>
                 </div>
             </div>
         </div>
